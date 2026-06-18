@@ -1,0 +1,7 @@
+# Council benchmark — dipendenze
+anthropic>=0.40        # condizioni B, C, D (API Claude)
+openai>=1.40           # giudice GPT-4o
+google-genai>=0.3      # giudice Gemini 2.5 Pro
+numpy>=1.26
+scipy>=1.11            # IC Wilson, test, bootstrap
+choix>=0.3.5           # Bradley-Terry / Elo dai confronti pairwise

@@ -136,6 +136,14 @@ Vedi [`portable/README.md`](portable/README.md) per l'installazione.
 
 ---
 
+## 🧪 Benchmark — /council vale il costo?
+
+La cartella [`benchmark/`](benchmark/) contiene uno **scaffold eseguibile** per misurare in modo rigoroso se e quando il council batte un modello singolo (Opus 4.8, Fable 5) e a quale costo. Non un benchmark-giocattolo: implementa pre-registrazione anti-cherry-picking, una matrice di task 2×2 (convergente/divergente × verificabile/soggettivo), e — punto chiave — confronta il council **anche contro Opus self-consistency ×3 a pari budget** (condizione D), per isolare il valore delle "lenti diverse" dal banale "campionare 3 volte".
+
+Include: runner per le 4 condizioni (A=council, B/C=single-shot, D=baseline), un giudice **ensemble fuori dalla famiglia Claude** (GPT-4o + Gemini, blind + anti-position-bias), e analisi con win-rate + IC di Wilson, Bradley-Terry, qualità-per-token e diagnostiche di bias (lunghezza→win, agreement giudici).
+
+Vedi [`benchmark/README.md`](benchmark/README.md) per l'esecuzione e [`benchmark/benchmark_plan.md`](benchmark/benchmark_plan.md) per la metodologia da pre-registrare.
+
 ## 📁 Struttura della repo
 
 ```
@@ -149,6 +157,14 @@ council-skill/
 ├── portable/
 │   ├── SKILL.md                    # variante portabile (no Workflow engine)
 │   └── README.md                   # come installarla su Antigravity/Gemini
+├── benchmark/                      # scaffold per misurare /council vs modelli singoli
+│   ├── benchmark_plan.md           # pre-registrazione (metodologia, soglie)
+│   ├── README.md                   # come eseguire il benchmark
+│   ├── config.example.json
+│   ├── requirements.txt
+│   ├── dataset/                    # matrice 2×2 di task (*.jsonl)
+│   ├── runner/                     # condizioni A/B/C/D + giudice ensemble
+│   └── analysis/                   # metriche + bias check
 └── docs/
     └── ARCHITECTURE.md             # dettagli di design e razionale
 ```

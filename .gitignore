@@ -7,3 +7,11 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Benchmark — segreti e output di run (tieni la struttura, ignora i dati)
+benchmark/config.json
+benchmark/.venv/
+benchmark/results/raw/*.json
+benchmark/results/judgments.jsonl
+benchmark/__pycache__/
+**/__pycache__/

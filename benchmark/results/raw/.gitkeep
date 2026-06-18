@@ -1,0 +1,2 @@
+# I risultati grezzi (*__A.json, *__B.json, ...) vengono scritti qui dai runner.
+# Cartella tenuta in git vuota; i risultati reali sono ignorati (vedi ../../.gitignore).
